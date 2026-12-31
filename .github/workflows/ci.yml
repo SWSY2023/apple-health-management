@@ -33,7 +33,7 @@ jobs:
         # v6.0.3+ initializes SHA-256 repositories correctly.
         uses: actions/checkout@v7.0.1
       - name: Set up Java 26
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '26'
