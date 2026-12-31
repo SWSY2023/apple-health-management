@@ -54,7 +54,7 @@ async function login() {
     <div class="login-shell">
       <section class="login-story" aria-labelledby="story-title">
         <a class="login-brand" href="/" aria-label="健康管理首页">
-          <img class="brand-tile" src="/favicon.svg" alt="" width="48" height="48" />
+          <img class="brand-tile" src="/favicon.ico" alt="" width="48" height="48" />
           <span>健康<span class="brand-subtitle">HEALTH, IN BALANCE</span></span>
         </a>
         <div class="story-copy">

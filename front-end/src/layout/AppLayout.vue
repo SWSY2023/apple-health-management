@@ -49,7 +49,7 @@ function toggleAppearance(event: MouseEvent) {
     <aside class="app-sidebar glass" aria-label="主导航">
       <div class="sidebar-content">
         <RouterLink class="brand" to="/dashboard" aria-label="健康管理首页">
-          <img class="brand-mark" src="/favicon.svg" width="45" height="45" alt="" />
+          <img class="brand-mark" src="/favicon.ico" width="45" height="45" alt="" />
           <span class="brand-text"><strong>健康</strong></span>
         </RouterLink>
         <div class="nav-caption">我的健康空间</div>
