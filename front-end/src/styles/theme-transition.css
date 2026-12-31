@@ -1,0 +1,32 @@
+/* Both directions reveal the new appearance from the same shortcut position. */
+:root[data-theme-transition='wave']::view-transition {
+  pointer-events: none;
+}
+
+:root[data-theme-transition='wave']::view-transition-group(*),
+:root[data-theme-transition='wave']::view-transition-old(*),
+:root[data-theme-transition='wave']::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-theme-transition='wave']::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+
+:root[data-theme-transition='wave']::view-transition-old(root) {
+  z-index: 1;
+}
+
+:root[data-theme-transition='wave']::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Freeze color transitions before the new snapshot so the wave has a clean edge. */
+:root[data-theme-transition='wave'],
+:root[data-theme-transition='wave'] *,
+:root[data-theme-transition='wave'] *::before,
+:root[data-theme-transition='wave'] *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}

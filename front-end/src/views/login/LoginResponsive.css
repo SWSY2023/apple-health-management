@@ -1,0 +1,131 @@
+@media (max-width: 980px) {
+  .login-page {
+    padding: 40px 30px 22px;
+  }
+  .login-shell {
+    grid-template-columns: minmax(0, 1fr) 385px;
+    gap: 35px;
+  }
+  .login-form-panel {
+    padding: 34px 30px 26px;
+  }
+  .story-copy {
+    margin-top: 54px;
+  }
+  h1 {
+    font-size: 42px;
+  }
+  .wellness-art {
+    width: 300px;
+    margin-left: -15px;
+  }
+  .story-description {
+    font-size: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .login-page {
+    justify-content: flex-start;
+    padding: 30px 22px 22px;
+  }
+  .login-shell {
+    display: block;
+    width: min(420px, 100%);
+  }
+  .login-brand {
+    gap: 10px;
+    font-size: 20px;
+  }
+  .brand-tile {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+  }
+  .brand-subtitle {
+    font-size: 7px;
+  }
+  .story-copy {
+    margin-top: 36px;
+  }
+  h1 {
+    font-size: 37px;
+    line-height: 1.25;
+    letter-spacing: -1.2px;
+  }
+  h1 br {
+    display: none;
+  }
+  h1 span {
+    display: block;
+  }
+  .story-description {
+    margin-top: 13px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .desktop-break {
+    display: none;
+  }
+  .wellness-art,
+  .story-footer {
+    display: none;
+  }
+  .login-form-panel {
+    margin-top: 30px;
+    padding: 27px 25px 23px;
+    border-radius: 27px;
+  }
+  .welcome-icon {
+    display: none;
+  }
+  .form-heading h2 {
+    font-size: 26px;
+  }
+  .form-description {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+  .login-form {
+    margin-top: 24px;
+  }
+  .form-field + .form-field {
+    margin-top: 18px;
+  }
+  .login-submit {
+    margin-top: 23px;
+  }
+  .account-note {
+    margin-top: 22px;
+    padding-top: 20px;
+  }
+  .login-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+    font-size: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .input-wrap {
+    transition: none;
+  }
+  .login-spinner {
+    animation: none;
+  }
+}
+:global(:root[data-theme='dark']) .art-glow {
+  opacity: 0.75;
+}
+:global(:root[data-reduce-transparency='true']) .input-wrap {
+  background: var(--surface);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .input-wrap {
+    background: var(--surface);
+  }
+}
+@media (prefers-contrast: more) {
+  .input-wrap {
+    border-color: var(--muted);
+  }
+}

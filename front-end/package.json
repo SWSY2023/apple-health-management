@@ -1,0 +1,65 @@
+{
+  "name": "health_management_ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode development --host 127.0.0.1 --port 5173 --strictPort",
+    "dev:test": "vite --mode test --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "run-p type-check \"build-only -- {@}\" --",
+    "build:development": "npm run build -- --mode development",
+    "build:test": "npm run build -- --mode test",
+    "build:production": "npm run build -- --mode production",
+    "preview": "vite preview",
+    "build-only": "vite build",
+    "type-check": "vue-tsc --build",
+    "lint": "run-s lint:oxlint lint:eslint",
+    "lint:fix": "run-s \"lint:oxlint -- --fix\" \"lint:eslint -- --fix\"",
+    "lint:oxlint": "oxlint .",
+    "lint:eslint": "eslint .",
+    "format": "prettier --write --experimental-cli src/"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "pinia": "^4.0.2",
+    "vue": "3.6.0-rc.6",
+    "vue-router": "^5.2.0"
+  },
+  "devDependencies": {
+    "@tsconfig/node24": "^24.0.4",
+    "@types/node": "^24.13.3",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "@vitejs/plugin-vue-jsx": "^5.1.6",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "@vue/tsconfig": "^0.9.1",
+    "eslint": "^10.9.1",
+    "eslint-plugin-vue": "^10.10.0",
+    "jiti": "^2.7.0",
+    "npm-run-all2": "^9.0.2",
+    "oxlint": "~1.74.0",
+    "prettier": "3.9.5",
+    "typescript": "~6.0.0",
+    "vite": "^8.1.5",
+    "vite-plugin-vue-devtools": "^8.1.5",
+    "vue-eslint-parser": "^10.4.1",
+    "vue-tsc": "^3.3.7"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "overrides": {
+    "vue": "$vue",
+    "@vue/compiler-core": "$vue",
+    "@vue/compiler-dom": "$vue",
+    "@vue/compiler-sfc": "$vue",
+    "@vue/compiler-ssr": "$vue",
+    "@vue/compiler-vapor": "$vue",
+    "@vue/reactivity": "$vue",
+    "@vue/runtime-core": "$vue",
+    "@vue/runtime-dom": "$vue",
+    "@vue/runtime-vapor": "$vue",
+    "@vue/server-renderer": "$vue",
+    "@vue/shared": "$vue",
+    "@vue/compat": "$vue"
+  }
+}

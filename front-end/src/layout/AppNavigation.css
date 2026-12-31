@@ -1,0 +1,173 @@
+.desktop-nav {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  /* 透镜弹性动画的过冲缓冲：过冲在 padding 内可见，超出部分被裁剪；
+     底部保留 20px，作为导航与设置之间的最小间距。 */
+  padding: 28px 10px;
+  margin: -28px -10px -8px;
+  overflow: clip;
+}
+.nav-lens {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 0;
+  border: 1px solid color-mix(in srgb, var(--glass-border) 85%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  box-shadow:
+    inset 0 1px 0 #ffffff6b,
+    inset 0 -1px 0 #ffffff13,
+    0 5px 16px -7px #00000035;
+  pointer-events: none;
+  transform-origin: center;
+  transition:
+    transform 620ms cubic-bezier(0.22, 1.2, 0.36, 1),
+    width 620ms cubic-bezier(0.22, 1.2, 0.36, 1),
+    height 620ms cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+.desktop-nav .nav-lens.is-travelling {
+  animation: nav-lens-flow-vertical 620ms both;
+}
+@keyframes nav-lens-flow-vertical {
+  0%,
+  100% {
+    scale: 1;
+  }
+  25% {
+    scale: 0.98 1.07;
+  }
+  55% {
+    scale: 1.015 0.985;
+  }
+  78% {
+    scale: 0.998 1.008;
+  }
+}
+@keyframes nav-lens-flow-horizontal {
+  0%,
+  100% {
+    scale: 1;
+  }
+  25% {
+    scale: 1.08 0.965;
+  }
+  55% {
+    scale: 0.98 1.02;
+  }
+  78% {
+    scale: 1.008 0.996;
+  }
+}
+.nav-item {
+  position: relative;
+  z-index: 1;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  font-size: 13px;
+  color: var(--muted);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    scale 450ms cubic-bezier(0.16, 1.45, 0.38, 1);
+}
+.nav-item.is-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+.nav-item:active {
+  scale: 0.95;
+  transition-duration: 90ms;
+}
+.active-dot {
+  width: 5px;
+  height: 5px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.mobile-nav {
+  display: none;
+}
+@media (max-width: 760px) {
+  .mobile-nav {
+    position: fixed;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    border-radius: 24px;
+    width: min(424px, calc(100% - 28px));
+    padding: 5px;
+    display: grid;
+    grid-template-columns: repeat(var(--mobile-nav-columns), minmax(0, 1fr));
+    gap: 2px;
+    isolation: isolate;
+  }
+  .mobile-nav .nav-lens {
+    border-radius: 16px;
+  }
+  .mobile-nav .nav-lens.is-travelling {
+    animation: nav-lens-flow-horizontal 620ms both;
+  }
+  .mobile-nav a,
+  .mobile-nav button {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 9px;
+    min-height: 52px;
+    background: transparent;
+    border: 0;
+    border-radius: 16px;
+    color: var(--muted);
+    transition:
+      color 0.2s,
+      scale 450ms cubic-bezier(0.16, 1.45, 0.38, 1);
+  }
+  .mobile-nav .is-active {
+    color: var(--accent);
+  }
+  .mobile-nav a:active,
+  .mobile-nav button:active {
+    scale: 0.9;
+    transition-duration: 90ms;
+  }
+}
+@media (max-width: 380px) {
+  .mobile-nav a > span,
+  .mobile-nav > button > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-lens,
+  .nav-item,
+  .mobile-nav a,
+  .mobile-nav button {
+    transition: none;
+  }
+  .nav-lens.is-travelling {
+    animation: none;
+  }
+}

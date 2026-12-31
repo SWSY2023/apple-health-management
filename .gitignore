@@ -1,0 +1,36 @@
+/target/
+/.idea/
+*.iml
+.env
+.env.*
+!/.env.dev
+!/.env.prod
+!.env.example
+*.log
+.DS_Store
+/.tools/
+/.cache/
+
+# Keep legacy imports and exports out of version control.
+/import/*
+**/import/private/
+
+# Apple Health exports, routes and downloaded measurements
+apple_health_export/
+workout-routes/
+export.xml
+export_cda.xml
+导出.xml
+*.zip
+*.gpx
+健康记录_*.csv
+
+# Database backups, including compressed dumps
+backup/
+backups/
+*.bak
+*.dump
+*.dump.*
+*.sql.*
+*.sql
+!/database/init.sql

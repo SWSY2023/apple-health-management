@@ -1,0 +1,124 @@
+.sheet-handle {
+  display: none;
+}
+.preferences-dialog {
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100dvh - 64px);
+  padding: 0;
+  border-radius: 28px;
+  color: var(--ink);
+  isolation: isolate;
+  overflow: hidden;
+}
+.preferences-content {
+  position: relative;
+  z-index: 1;
+  padding: 28px;
+  max-height: calc(100dvh - 64px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.preferences-dialog::backdrop {
+  background: rgba(8, 9, 13, 0.36);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.preferences-dialog[open]::backdrop {
+  animation: preferences-backdrop-arrive 260ms ease both;
+}
+.preferences-dialog.is-closing::backdrop {
+  animation: preferences-backdrop-depart 260ms ease both;
+}
+@keyframes preferences-backdrop-arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes preferences-backdrop-depart {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dialog-heading h2 {
+  font-size: 23px;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+}
+@media (max-width: 760px) {
+  .preferences-dialog {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - max(48px, env(safe-area-inset-top)));
+    border-radius: 32px 32px 0 0;
+    border-bottom: 0;
+    background: var(--surface);
+    box-shadow: 0 -12px 60px #00000026;
+    transform-origin: bottom center;
+  }
+  .sheet-handle {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    height: 18px;
+  }
+  .sheet-handle span {
+    width: 36px;
+    height: 5px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--muted) 35%, transparent);
+  }
+  .preferences-content {
+    max-height: calc(100dvh - max(48px, env(safe-area-inset-top)) - 18px);
+    padding: 0 24px calc(24px + env(safe-area-inset-bottom));
+    scrollbar-width: thin;
+  }
+  .dialog-heading {
+    min-height: 54px;
+    justify-content: flex-start;
+  }
+  .dialog-heading > div {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .dialog-heading .icon-button {
+    width: 46px;
+    height: 46px;
+  }
+  .dialog-heading .icon-button svg {
+    width: 25px;
+    height: 25px;
+  }
+}
+@media (max-width: 380px) {
+  .preferences-content {
+    padding-inline: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preferences-dialog[open]::backdrop,
+  .preferences-dialog.is-closing::backdrop {
+    animation: none;
+  }
+}

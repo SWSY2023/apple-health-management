@@ -1,0 +1,33 @@
+.health-trend-figure {
+  min-width: 0;
+}
+.chart-spacing-note {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin: 1px 0 12px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.fold-mark {
+  letter-spacing: -1px;
+  font-weight: 650;
+}
+.health-trend-chart {
+  width: 100%;
+  height: 320px;
+  min-width: 0;
+}
+.health-trend-chart.is-compact {
+  height: 220px;
+}
+@media (max-width: 600px) {
+  .health-trend-chart {
+    height: 270px;
+  }
+  .health-trend-chart.is-compact {
+    height: 210px;
+  }
+}

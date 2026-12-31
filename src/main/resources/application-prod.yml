@@ -1,0 +1,16 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+server:
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:FRAMEWORK}
+  servlet:
+    session:
+      cookie:
+        secure: true
+        same-site: ${SESSION_COOKIE_SAME_SITE:lax}
+health:
+  security:
+    admin-username: ${HEALTH_ADMIN_USERNAME}
+    admin-password: ${HEALTH_ADMIN_PASSWORD}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS}
